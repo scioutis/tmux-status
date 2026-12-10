@@ -3,7 +3,8 @@
 # Source it from your tmux config:
 #     source-file ~/.tmux/plugins/tmux-status/tmux-status.tmux
 #
-# Paths assume the standard tmux-plugin-manager install location.
+# shortcut: every script path below is fixed to ~/.tmux/plugins/tmux-status; re-point
+# them if the repo is installed anywhere else, or the status bar just renders empty.
 
 set -g status on
 set -g status-position top
