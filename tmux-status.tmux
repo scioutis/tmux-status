@@ -20,7 +20,9 @@ setw -g monitor-activity on
 # so overriding that format is what leaves exactly the three tokens, right-aligned.
 # (Setting status-left to "" would not: an empty value resets an option to its default.)
 # bin/status renders all three tokens because their colours are hashed from the text.
-set -g status-format[0] '#[align=right]#(sh ~/.tmux/plugins/tmux-status/bin/status)'
+# The two spaces are the strip's placeholder: same width as ██, so the tokens
+# don't shift when the strip appears after prefix is pressed.
+set -g status-format[0] '#[align=right]#{?client_prefix,#[fg=themeyellow]██#[default],  }#(sh ~/.tmux/plugins/tmux-status/bin/status)'
 
 # bin/pick is deliberately left unbound: `prefix f` stays tmux's own find-window.
 # To use it, bind it yourself, e.g.:
